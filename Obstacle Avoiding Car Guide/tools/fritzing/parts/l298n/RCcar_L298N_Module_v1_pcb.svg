@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1.7in" height="1.7in" viewBox="0 0 170 170">
+
+<g id="silkscreen">
+<rect x="0.5" y="0.5" width="169" height="169" fill="none" stroke="#000000" stroke-width="1"/>
+<rect x="40" y="0.5" width="90" height="46" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="85" y="28" font-family="'Droid Sans'" font-size="9" fill="#000000" text-anchor="middle">L298N</text>
+<circle cx="8" cy="8" r="5.6" fill="none" stroke="#000000" stroke-width="0.8"/>
+<circle cx="162" cy="8" r="5.6" fill="none" stroke="#000000" stroke-width="0.8"/>
+<circle cx="8" cy="162" r="5.6" fill="none" stroke="#000000" stroke-width="0.8"/>
+<circle cx="162" cy="162" r="5.6" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="26" y="62" font-family="'Droid Sans'" font-size="6" fill="#000000" text-anchor="start">OUT1</text>
+<text x="26" y="82" font-family="'Droid Sans'" font-size="6" fill="#000000" text-anchor="start">OUT2</text>
+<text x="144" y="62" font-family="'Droid Sans'" font-size="6" fill="#000000" text-anchor="end">OUT3</text>
+<text x="144" y="82" font-family="'Droid Sans'" font-size="6" fill="#000000" text-anchor="end">OUT4</text>
+<text x="25" y="146" font-family="'Droid Sans'" font-size="6" fill="#000000" text-anchor="middle">+12V</text>
+<text x="45" y="146" font-family="'Droid Sans'" font-size="6" fill="#000000" text-anchor="middle">GND</text>
+<text x="65" y="146" font-family="'Droid Sans'" font-size="6" fill="#000000" text-anchor="middle">+5V</text>
+<text x="102.2" y="146" font-family="'Droid Sans'" font-size="5.5" fill="#000000" transform="rotate(-90 102.2 146)">ENA</text>
+<text x="112.2" y="146" font-family="'Droid Sans'" font-size="5.5" fill="#000000" transform="rotate(-90 112.2 146)">IN1</text>
+<text x="122.2" y="146" font-family="'Droid Sans'" font-size="5.5" fill="#000000" transform="rotate(-90 122.2 146)">IN2</text>
+<text x="132.2" y="146" font-family="'Droid Sans'" font-size="5.5" fill="#000000" transform="rotate(-90 132.2 146)">IN3</text>
+<text x="142.2" y="146" font-family="'Droid Sans'" font-size="5.5" fill="#000000" transform="rotate(-90 142.2 146)">IN4</text>
+<text x="152.2" y="146" font-family="'Droid Sans'" font-size="5.5" fill="#000000" transform="rotate(-90 152.2 146)">ENB</text>
+</g>
+<g id="copper1"><g id="copper0">
+<circle id="connector0pin" cx="15" cy="60" r="3.8" fill="none" stroke="#ffbf00" stroke-width="2.4"/>
+<circle id="connector1pin" cx="15" cy="80" r="3.8" fill="none" stroke="#ffbf00" stroke-width="2.4"/>
+<circle id="connector2pin" cx="155" cy="60" r="3.8" fill="none" stroke="#ffbf00" stroke-width="2.4"/>
+<circle id="connector3pin" cx="155" cy="80" r="3.8" fill="none" stroke="#ffbf00" stroke-width="2.4"/>
+<circle id="connector4pin" cx="25" cy="155" r="3.8" fill="none" stroke="#ffbf00" stroke-width="2.4"/>
+<circle id="connector5pin" cx="45" cy="155" r="3.8" fill="none" stroke="#ffbf00" stroke-width="2.4"/>
+<circle id="connector6pin" cx="65" cy="155" r="3.8" fill="none" stroke="#ffbf00" stroke-width="2.4"/>
+<circle id="connector7pin" cx="100" cy="155" r="3.0" fill="none" stroke="#ffbf00" stroke-width="2.0"/>
+<circle id="connector8pin" cx="110" cy="155" r="3.0" fill="none" stroke="#ffbf00" stroke-width="2.0"/>
+<circle id="connector9pin" cx="120" cy="155" r="3.0" fill="none" stroke="#ffbf00" stroke-width="2.0"/>
+<circle id="connector10pin" cx="130" cy="155" r="3.0" fill="none" stroke="#ffbf00" stroke-width="2.0"/>
+<circle id="connector11pin" cx="140" cy="155" r="3.0" fill="none" stroke="#ffbf00" stroke-width="2.0"/>
+<circle id="connector12pin" cx="150" cy="155" r="3.0" fill="none" stroke="#ffbf00" stroke-width="2.0"/>
+<circle id="connector13pin" cx="100" cy="145" r="3.0" fill="none" stroke="#ffbf00" stroke-width="2.0"/>
+<circle id="connector14pin" cx="150" cy="145" r="3.0" fill="none" stroke="#ffbf00" stroke-width="2.0"/>
+</g></g>
+</svg>

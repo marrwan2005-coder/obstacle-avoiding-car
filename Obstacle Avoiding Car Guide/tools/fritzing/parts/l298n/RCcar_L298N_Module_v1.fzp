@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="1.0.5" moduleId="RCcar_L298N_Module_v1">
+ <version>1</version>
+ <author>Marrwan Gamal Danewar</author>
+ <title>L298N Motor Driver Module</title>
+ <label>L298N</label>
+ <date>2026-12-16</date>
+ <tags><tag>L298N</tag><tag>motor driver</tag><tag>H-bridge</tag><tag>dual</tag><tag>DC motor</tag></tags>
+ <properties>
+  <property name="family">motor driver</property>
+  <property name="chip">L298N</property>
+  <property name="variant">red 43x43 mm module</property>
+  <property name="part number">L298N module</property>
+ </properties>
+ <description>Common red L298N dual H-bridge motor driver module (43 x 43 mm). OUT1/OUT2 drive motor A, OUT3/OUT4 drive motor B. +12V motor supply, GND, +5V (regulator output while the 5V-EN jumper is fitted). Logic header ENA IN1 IN2 IN3 IN4 ENB with the ENA/ENB jumpers removed so ENA/ENB can take PWM. Behind ENA and ENB are the 5V pins the jumper caps tied them to: leave those empty.</description>
+ <views>
+  <iconView><layers image="icon/RCcar_L298N_Module_v1_icon.svg"><layer layerId="icon"/></layers></iconView>
+  <breadboardView><layers image="breadboard/RCcar_L298N_Module_v1_breadboard.svg"><layer layerId="breadboard"/></layers></breadboardView>
+  <schematicView><layers image="schematic/RCcar_L298N_Module_v1_schematic.svg"><layer layerId="schematic"/></layers></schematicView>
+  <pcbView><layers image="pcb/RCcar_L298N_Module_v1_pcb.svg"><layer layerId="copper0"/><layer layerId="silkscreen"/><layer layerId="copper1"/></layers></pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="OUT1" type="female">
+   <description>Motor A output 1 (screw)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin" terminalId="connector0terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector0pin"/><p layer="copper1" svgId="connector0pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="OUT2" type="female">
+   <description>Motor A output 2 (screw)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin" terminalId="connector1terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector1pin"/><p layer="copper1" svgId="connector1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector2" name="OUT3" type="female">
+   <description>Motor B output 1 (screw)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector2pin" terminalId="connector2terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector2pin" terminalId="connector2terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector2pin"/><p layer="copper1" svgId="connector2pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector3" name="OUT4" type="female">
+   <description>Motor B output 2 (screw)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector3pin" terminalId="connector3terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector3pin" terminalId="connector3terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector3pin"/><p layer="copper1" svgId="connector3pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector4" name="+12V" type="female">
+   <description>Motor power input +12V / VS (screw)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector4pin" terminalId="connector4terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector4pin" terminalId="connector4terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector4pin"/><p layer="copper1" svgId="connector4pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector5" name="GND" type="female">
+   <description>Ground (screw)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector5pin" terminalId="connector5terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector5pin" terminalId="connector5terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector5pin"/><p layer="copper1" svgId="connector5pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector6" name="+5V" type="female">
+   <description>+5V logic out/in (screw)</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector6pin" terminalId="connector6terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector6pin" terminalId="connector6terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector6pin"/><p layer="copper1" svgId="connector6pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector7" name="ENA" type="male">
+   <description>Enable motor A (PWM), jumper removed</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector7pin" terminalId="connector7terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector7pin" terminalId="connector7terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector7pin"/><p layer="copper1" svgId="connector7pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector8" name="IN1" type="male">
+   <description>Motor A direction input 1</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector8pin" terminalId="connector8terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector8pin" terminalId="connector8terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector8pin"/><p layer="copper1" svgId="connector8pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector9" name="IN2" type="male">
+   <description>Motor A direction input 2</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector9pin" terminalId="connector9terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector9pin" terminalId="connector9terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector9pin"/><p layer="copper1" svgId="connector9pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector10" name="IN3" type="male">
+   <description>Motor B direction input 1</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector10pin" terminalId="connector10terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector10pin" terminalId="connector10terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector10pin"/><p layer="copper1" svgId="connector10pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector11" name="IN4" type="male">
+   <description>Motor B direction input 2</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector11pin" terminalId="connector11terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector11pin" terminalId="connector11terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector11pin"/><p layer="copper1" svgId="connector11pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector12" name="ENB" type="male">
+   <description>Enable motor B (PWM), jumper removed</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector12pin" terminalId="connector12terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector12pin" terminalId="connector12terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector12pin"/><p layer="copper1" svgId="connector12pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector13" name="5V (ENA jumper)" type="male">
+   <description>5V pin behind ENA: the ENA jumper cap tied it to ENA. Leave it empty</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector13pin" terminalId="connector13terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector13pin" terminalId="connector13terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector13pin"/><p layer="copper1" svgId="connector13pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector14" name="5V (ENB jumper)" type="male">
+   <description>5V pin behind ENB: the ENB jumper cap tied it to ENB. Leave it empty</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector14pin" terminalId="connector14terminal"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector14pin" terminalId="connector14terminal"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector14pin"/><p layer="copper1" svgId="connector14pin"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+ <buses>
+  <bus id="5V">
+   <nodeMember connectorId="connector6"/>
+   <nodeMember connectorId="connector13"/>
+   <nodeMember connectorId="connector14"/>
+  </bus>
+ </buses>
+</module>

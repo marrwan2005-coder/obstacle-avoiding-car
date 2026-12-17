@@ -1,0 +1,27 @@
+Copyright (c) 2026 Marrwan Gamal Danewar. All rights reserved.
+
+Obstacle-avoiding car, New Mansoura University, 2026.
+Supervised by Dr. Mohamed Eleraky.
+
+This repository is public so that people can read it and learn from it.
+It is NOT open source. No license to use it is given.
+
+Everything in this repository is covered: the Arduino code (.ino), the
+Webots simulation (worlds, controllers, libraries), the build guide, the
+wiring files, the lesson page, the slides, the report, the videos and the
+pictures.
+
+Without written permission from Marrwan Gamal Danewar, you may not:
+  - copy, change, translate or build on any part of it;
+  - publish, share, upload or sell it, or any changed version of it;
+  - present it, or any part of it, as your own work.
+
+You may view the files on GitHub. GitHub's Terms of Service also let
+GitHub users view and fork public repositories on GitHub; this notice
+does not give any right beyond that.
+
+The base car code follows the Mahade DIY video
+(https://youtu.be/i__QrLiV8xE). That original code belongs to its author.
+
+To ask for permission, contact the author through
+https://github.com/marrwan2005-coder

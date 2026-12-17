@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.pyc
+Presentation/build/
+# Webots per-user window state
+.*.wbproj
+Thumbs.db
+desktop.ini
+~$*

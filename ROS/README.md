@@ -31,6 +31,7 @@ ROS/
   video/side_by_side.mp4                        both at once
   video/step1_motor_test.mp4                    15 s of the motor test: forward, back, spin right, spin left
   video/step2_sensor_test.mp4                   10 s of the sensor test, car parked 20 cm from the blue box
+  video/gif/                                    short moving pictures (GIF) of 4 of these videos, for the GitHub page
   old_2wd_version/                              my first attempt (a 2WD car with other pins). Don't upload it.
 ```
 

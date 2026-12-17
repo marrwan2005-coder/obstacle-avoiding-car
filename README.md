@@ -14,9 +14,36 @@ An Arduino Uno car that sees with sound. An HC-SR04 ultrasonic sensor sits on an
 |---|---|
 | [Obstacle Avoiding Car Guide](Obstacle%20Avoiding%20Car%20Guide/) | Step-by-step build guide (GUIDE.md / GUIDE.pdf), the 4 Arduino sketches, the Fritzing wiring file |
 | [ROS](ROS/) | The Webots simulation: world, controllers, and the test videos |
-| [Presentation](Presentation/) | The animated lesson slides (PowerPoint and PDF) |
+| [Presentation](Presentation/) | The animated lesson slides (PowerPoint and PDF), and a video of them |
 | [Lesson](Lesson/) | The same lesson as one web page (open `index.html`) |
 | [Report](Report/) | The project report (PDF) |
+
+## Watch it
+
+The slides are animated. Here the wiring slide draws itself, at 2× speed.
+[Watch the whole lesson as a video](Presentation/Obstacle%20Avoiding%20Car%20-%20Lesson%20%28video%29.mp4) (MP4, 2 min 15 s, 3.4 MB).
+
+<p align="center">
+  <a href="Presentation/Obstacle%20Avoiding%20Car%20-%20Lesson%20%28video%29.mp4"><img src="Presentation/preview/animation.gif" alt="Lesson slides: the four motor moves, then the whole circuit schematic drawing itself wire by wire" width="640"></a>
+</p>
+
+The simulation in Webots. Click a picture to open its full video.
+
+| Step 1: motor test (1.5× speed) | Step 2: sensor test |
+|---|---|
+| <a href="ROS/video/step1_motor_test.mp4"><img src="ROS/video/gif/step1_motor_test.gif" alt="Simulated car drives forward, back, then spins right and left"></a> | <a href="ROS/video/step2_sensor_test.mp4"><img src="ROS/video/gif/step2_sensor_test.gif" alt="Simulated car parked by a blue box, the sensor turning right, left and ahead"></a> |
+
+**The upgraded car, 40 seconds at 3× speed:**
+
+<p align="center">
+  <a href="ROS/video/upgraded_code.mp4"><img src="ROS/video/gif/upgraded_code.gif" alt="Top view of the arena: the red car drives around boxes, posts and a plank without getting stuck" width="640"></a>
+</p>
+
+**The video's code (left) and the upgraded code (right), same start, 3× speed:**
+
+<p align="center">
+  <a href="ROS/video/side_by_side.mp4"><img src="ROS/video/gif/side_by_side.gif" alt="Two arenas side by side with scoreboards: the video's code and the upgraded code" width="800"></a>
+</p>
 
 ## Start here
 

@@ -93,11 +93,11 @@
   video { aspect-ratio: 16 / 9; }
   .full video { aspect-ratio: 32 / 9; }
 
-  .pair { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 1.25rem; align-items: stretch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: stretch; }
   .pair figure { display: flex; flex-direction: column; }
-  .pair img { width: 100%; height: 26rem; object-fit: cover; border-radius: 8px; display: block;
+  .pair img { width: 100%; height: 21rem; object-fit: cover; border-radius: 8px; display: block;
     box-shadow: 0 1px 2px rgba(18, 24, 34, 0.08), 0 12px 32px -12px rgba(18, 24, 34, 0.28); }
-  .pair .photo img { object-position: 50% 58%; }
+  .pair .photo img { object-position: 50% 50%; }
 
   .contents { margin: 2.6rem 0 0; padding: 1.2rem 0 0; border-top: 1px solid var(--line); columns: 2; column-gap: 2.5rem; font-size: 1rem; padding-left: 1.6rem; }
   .contents li { break-inside: avoid; }
@@ -175,7 +175,7 @@
   <div class="wide">
     <div class="pair">
       <figure class="photo">
-        <img src="../Obstacle%20Avoiding%20Car%20Guide/photos/my_car.jpg" alt="The real car in a hand: red plate, ultrasonic sensor on a servo at the front, wires, green battery cells.">
+        <img src="../Obstacle%20Avoiding%20Car%20Guide/photos/my_car.jpg" alt="The real car on a tiled floor: red plate, ultrasonic sensor on a servo at the front, wires, green battery cells and a red switch.">
         <figcaption>Your car.</figcaption>
       </figure>
       <figure>
@@ -337,12 +337,12 @@
 }</code></pre>
 
     <h2 id="drive">Your code, driving</h2>
-    <p>This is the code from the video, running on your car's twin for 90 seconds. Watch the scoreboard at the top left.</p>
+    <p>This is the base code (Step 9 in the guide), running on your car's twin for 90 seconds. Watch the scoreboard at the top left.</p>
   </div>
   <div class="wide">
     <figure>
-      <video data-autoplay muted playsinline loop controls preload="metadata" poster="img/your_code.jpg" src="../ROS/video/your_code.mp4" aria-label="The video code driving in the arena for 90 seconds."></video>
-      <figcaption>Your code from the video. It works well in open space.</figcaption>
+      <video data-autoplay muted playsinline loop controls preload="metadata" poster="img/your_code.jpg" src="../ROS/video/your_code.mp4" aria-label="The base code driving in the arena for 90 seconds."></video>
+      <figcaption>The base code. It works well in open space.</figcaption>
     </figure>
   </div>
   <div class="col">
@@ -373,7 +373,7 @@
   </div>
   <div class="full">
     <figure>
-      <video data-autoplay muted playsinline loop controls preload="metadata" poster="img/side_by_side.jpg" src="../ROS/video/side_by_side.mp4" aria-label="Both programs at once: video code on the left, upgraded code on the right."></video>
+      <video data-autoplay muted playsinline loop controls preload="metadata" poster="img/side_by_side.jpg" src="../ROS/video/side_by_side.mp4" aria-label="Both programs at once: base code on the left, upgraded code on the right."></video>
     </figure>
   </div>
   <div class="col">
@@ -382,7 +382,7 @@
       <table>
         <thead><tr><th></th><th class="num">Crashes</th><th class="num">Distance driven</th><th class="num">Time stuck</th></tr></thead>
         <tbody>
-          <tr><td>Your code (video)</td><td class="num">200</td><td class="num">426 m</td><td class="num">371 s of 1440 s (26%)</td></tr>
+          <tr><td>Base code</td><td class="num">200</td><td class="num">426 m</td><td class="num">371 s of 1440 s (26%)</td></tr>
           <tr class="good"><td>Upgraded code</td><td class="num">34</td><td class="num">374 m</td><td class="num">7 s (under 1%)</td></tr>
         </tbody>
       </table>
@@ -390,10 +390,10 @@
     <p>The upgraded car crashes far less and almost never gets stuck. Your real car will give different numbers, but the same kind of difference.</p>
 
     <h2 id="turns">Why 3 wheels turn further</h2>
-    <p>The car in the video has 4 wheels. To turn, 4 wheels must slide sideways, and that rubbing slows the turn. Your car has 2 driven wheels and a caster. It pivots on the 2 wheels while the caster rolls along, so the same turn goes much further.</p>
+    <p>A 4-wheel car has to slide its wheels sideways to turn, and that rubbing slows the turn. Your car has 2 driven wheels and a caster. It pivots on the 2 wheels while the caster rolls along, so the same turn goes much further.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Turn time</th><th>Video car (4 wheels)</th><th class="num">Your car in the simulator</th></tr></thead>
+        <thead><tr><th>Turn time</th><th>A 4-wheel car</th><th class="num">Your car in the simulator</th></tr></thead>
         <tbody>
           <tr><td><code>delay(400)</code></td><td>about 90°</td><td class="num">about 160°</td></tr>
           <tr><td><code>delay(250)</code></td><td>not tested</td><td class="num">about 95°</td></tr>

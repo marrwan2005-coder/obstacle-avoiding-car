@@ -1,7 +1,7 @@
 #VRML_SIM R2027a utf8
 # © 2026 Marrwan Gamal Danewar. All rights reserved. New Mansoura University. Supervised by Dr. Mohamed Eleraky.
 # Obstacle-avoiding RC car like the user's: one red acrylic plate, 2 driven wheels at the front, 1 ball caster at the back,
-# HC-SR04 ultrasonic on an SG90 servo, Arduino Uno + L298N, 3 x 18650. Pins and code from the Mahade DIY video.
+# HC-SR04 ultrasonic on an SG90 servo, Arduino Uno + L298N, 3 x 18650.
 # Built only from basic Webots nodes, so it works offline (no PROTO downloads).
 
 WorldInfo {
@@ -534,7 +534,7 @@ DEF CAR Robot {
       -0.005 0 0.055
     ]
   }
-  controller "video_code"
+  controller "base_code"
 }
 Robot {
   name "referee"

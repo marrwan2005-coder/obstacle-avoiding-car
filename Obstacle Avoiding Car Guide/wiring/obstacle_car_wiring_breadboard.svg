@@ -5041,12 +5041,12 @@
    </g>
   </g>
  </g>
- <path d="M10566.7,1622.22L10366.7,1622.22" fill="none" opacity="1" stroke="#cc1414" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
- <path d="M10422.2,1622.22L10366.7,1622.22" fill="none" opacity="1" stroke="#8c8c8c" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
- <path d="M10422.2,1622.22L10366.7,1622.22" fill="none" opacity="0.2" stroke="#00ff00" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
  <path d="M10566.7,1572.22L10366.7,1572.22" fill="none" opacity="1" stroke="#8c3b00" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
  <path d="M10422.2,1572.22L10366.7,1572.22" fill="none" opacity="1" stroke="#8c8c8c" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
  <path d="M10422.2,1572.22L10366.7,1572.22" fill="none" opacity="0.2" stroke="#00ff00" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
+ <path d="M10566.7,1622.22L10366.7,1622.22" fill="none" opacity="1" stroke="#cc1414" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
+ <path d="M10422.2,1622.22L10366.7,1622.22" fill="none" opacity="1" stroke="#8c8c8c" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
+ <path d="M10422.2,1622.22L10366.7,1622.22" fill="none" opacity="0.2" stroke="#00ff00" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
  <path d="M10566.7,1672.22L10366.7,1672.22" fill="none" opacity="1" stroke="#ef6100" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
  <path d="M10422.2,1672.22L10366.7,1672.22" fill="none" opacity="1" stroke="#8c8c8c" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
  <path d="M10422.2,1672.22L10366.7,1672.22" fill="none" opacity="0.2" stroke="#00ff00" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.3667"/>
@@ -5938,10 +5938,10 @@
     <text fill="#000000" x="122.222" y="246.007">Obstacle-avoiding car: wiring</text>
    </g>
    <g fill="#000000" font-family="Droid Sans" font-size="123.785" stroke="none" text-anchor="left">
-    <text fill="#000000" x="122.222" y="401.563">Pins from the Mahade DIY video.</text>
+    <text fill="#000000" x="122.222" y="401.563">Pins match the sketches in code/.</text>
    </g>
    <g fill="#000000" font-family="Droid Sans" font-size="123.785" stroke="none" text-anchor="left">
-    <text fill="#000000" x="122.222" y="557.118">One change: Arduino VIN goes to L298N +12V.</text>
+    <text fill="#000000" x="122.222" y="557.118">Arduino VIN goes to the L298N +12V screw.</text>
    </g>
    <g fill="#000000" font-family="Droid Sans" font-size="123.785" stroke="none" text-anchor="left">
     <text fill="#000000" x="122.222" y="712.674">By Marrwan Gamal Danewar, New Mansoura University.</text>

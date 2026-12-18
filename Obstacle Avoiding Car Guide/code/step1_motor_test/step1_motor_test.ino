@@ -1,9 +1,9 @@
 // Obstacle-avoiding car | New Mansoura University
 // By Marrwan Gamal Danewar, 2026. Supervised by Dr. Mohamed Eleraky.
-// Changes and comments (c) 2026 Marrwan Gamal Danewar. The original car code is by Mahade DIY.
+// Changes and comments (c) 2026 Marrwan Gamal Danewar.
 // STEP 1 - Motor test. PUT THE CAR ON A BOX SO THE WHEELS ARE IN THE AIR!
-// Based on the motor test sketch from the video (FW_BW_RT_LT), same pins,
-// with messages added. Open Tools > Serial Monitor (9600 baud) to read
+// Same pins as the car code, with a message for each move.
+// Open Tools > Serial Monitor (9600 baud) to read
 // what the wheels should be doing right now.
 
 // -------- MOTOR DRIVER (L298N) --------

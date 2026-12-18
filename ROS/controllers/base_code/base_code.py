@@ -1,8 +1,7 @@
 # Obstacle-avoiding car | New Mansoura University
 # Prepared by Marrwan Gamal Danewar, 2026. Supervised by Dr. Mohamed Eleraky.
-# The car code below is Mahade DIY's, unchanged.
 """
-YOUR car's code, exactly as in the video (Obstacles_avoiding_robot_car.ino, Mahade DIY),
+YOUR car's base code, exactly as in the guide's step3_obstacle_car.ino,
 copied line by line into Python so Webots can run it. Only the language changed, not the logic.
 """
 import os

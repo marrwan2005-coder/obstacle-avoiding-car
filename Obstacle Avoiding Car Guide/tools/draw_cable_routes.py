@@ -112,7 +112,7 @@ text(600, 1206, "caster", 16, "#546e7a")
 under([(300, 735), (310, 745), (310, 880), (621, 880), (621, 560)])
 under([(900, 690), (834, 612)])
 
-# --- battery holder (3 cells, as in the video)
+# --- battery holder (3 cells)
 rect(420, 900, 360, 230, "#212121", rx=10)
 for y in (914, 984, 1054):
     rect(436, y, 328, 62, "#43a047", rx=30)

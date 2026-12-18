@@ -31,7 +31,7 @@ touching_time = 0.0  # seconds spent pressed against something
 last = car.getPosition()
 next_report = 10
 code = car.getField("controller").getSFString()
-title = {"video_code": "YOUR CODE (from the video)", "upgraded_code": "UPGRADED CODE",
+title = {"base_code": "BASE CODE", "upgraded_code": "UPGRADED CODE",
          "step1_motor_test": "STEP 1: MOTOR TEST", "step2_sensor_test": "STEP 2: SENSOR TEST"}.get(code, code)
 
 while sup.step(TIME_STEP) != -1:

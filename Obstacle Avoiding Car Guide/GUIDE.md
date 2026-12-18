@@ -243,7 +243,7 @@ All of these are in `step3_obstacle_car.ino` (and the same lines in `step4_obsta
 | Too slow, or doesn't move on carpet | Charge the battery first. Then raise `speedLeft` and `speedRight`, but not above about 160 (Section 5). Then check the turns again |
 | Drives in a curve **to the right** | The left wheel is faster: lower `speedLeft` by 5–10 |
 | Drives in a curve **to the left** | Lower `speedRight` by 5–10 |
-| Turns **more** than 90° when avoiding | Lower `delay(400)` in `turnRight()` and `turnLeft()`. Try 250: on 3 wheels the simulator turned about 160° with 400 ms, and about 95° with 250 ms |
+| Turns **more** than 90° when avoiding | Lower `delay(400)` in `turnRight()` and `turnLeft()`. Try 250: on 3 wheels the simulator turned about 160° with 400 ms, and about 95° with 250 ms. Do this only with the upgraded code (Step 11): the base code gets stuck much more with 90° turns (Section 13) |
 | Turns **less** than 90° | Raise it (try 500) |
 | Bumps into things before it stops | Raise the `25` in `if (frontDist > 25)` to 30–35 |
 | Backs up too much or too little | Change `delay(350)` after `backward()` (try 200–400) |
@@ -450,18 +450,146 @@ Right now, if **both** sides are blocked (a dead end), the car turns only 90° a
 Add an `if`: when `rightDist` **and** `leftDist` are both below 25, turn around instead.
 
 - Hint 1: in C++, "and" is written `&&`. The condition goes in `( )`, the code in `{ }`, and an extra case is `else if`.
-- Hint 2: one `turnRight()` is about 90°. Two in a row is about 180°.
+- Hint 2: once your turn is tuned to about 90° (Step 10), two `turnRight()` in a row turn the car around.
 - Print a message with `Serial.println("...")` so you can see it happen in the Serial Monitor.
 
 The answer is in Appendix A. Try it yourself first.
 
 ---
 
-## 11. Test code changes in the simulator first
+## 11. Use the GitHub repo
 
-The folder `ROS` (next to this guide, in `rc car/Obstacle Avoiding Car`) has a **Webots simulation** of your car (red plate, 2 driven wheels and a caster), running the same code.
-You can try a code change there before you upload it to the real car.
-Open `ROS/README.md` for how to run it.
+Everything in this project is in one place on GitHub: [github.com/marrwan2005-coder/obstacle-avoiding-car](https://github.com/marrwan2005-coder/obstacle-avoiding-car).
+
+**Get a copy**
+
+1. Open the link. Click the green **Code** button, then **Download ZIP**.
+2. Right-click the ZIP file and choose **Extract All**. You get a folder called `obstacle-avoiding-car-main`.
+
+Know Git? `git clone https://github.com/marrwan2005-coder/obstacle-avoiding-car.git` does the same.
+
+**What's inside**
+
+| Folder | What it is | Open it with |
+|---|---|---|
+| `Obstacle Avoiding Car Guide/` | This guide, the 4 Arduino sketches and the wiring diagram | A PDF reader, the Arduino IDE, Fritzing |
+| `ROS/` | The Webots simulation of the car. "ROS" is only the folder's name: it doesn't use ROS software | Webots (Section 12) |
+| `Lesson/` | A one-page lesson with the simulation videos | Double-click `index.html` |
+| `Presentation/` | The slides as PowerPoint and PDF, and a video of them | PowerPoint or a PDF reader |
+| `Report/` | The project report | A PDF reader |
+| `README.md` | The front page you see on GitHub | A web browser |
+
+**Where to start**
+
+- Building the car? Follow this guide from Section 1.
+- Want to see the code work first? Use the simulation (Section 12).
+- Short on time? Open `Lesson/index.html`.
+
+**Upload a sketch from your copy.** In the Arduino IDE, choose **File → Open** and pick, for example, `Obstacle Avoiding Car Guide/code/step1_motor_test/step1_motor_test.ino`.
+Keep each `.ino` file in its own folder: the Arduino IDE needs the folder and the file to have the same name.
+
+The repo is public so you can read it and learn from it. It is not open source: read `LICENSE` before you copy or share any part of it.
+
+---
+
+## 12. Use the simulation
+
+The `ROS` folder has your car in **Webots**, a free robot simulator: the red plate, 2 driven wheels and a caster, the sensor on its servo.
+It runs the same code as the real car. So you can try a change safely before you upload it.
+
+**Set it up (once)**
+
+1. Download Webots from [cyberbotics.com](https://cyberbotics.com/) and install it. This project uses Webots **R2027a**.
+2. Open Webots. Choose **File → Open World...** and pick `ROS/worlds/obstacle_car.wbt` from your copy.
+
+**Run it**
+
+1. Press **▶ (Run)**. The car waits 1 second, then drives.
+2. The scoreboard at the top left shows the time, the crashes, and how long the car has been **stuck against something** (touching a wall or a box).
+3. The **Console** at the bottom shows what the car decides, for example `obstacle! right=27cm left=39cm -> turn left`.
+   Every 10 s the referee prints a summary line, for example `[referee] 90s: ... driven 28.7 m, crashes: 16, touching for 1 s`.
+4. Buttons: **⏸** pause, **⏮** reset (back to the start), **⏩** fast. Drag with the mouse to move the camera, and scroll to zoom.
+
+**Choose which code runs**
+
+| Code in the simulator (`ROS/controllers/`) | Same as this sketch |
+|---|---|
+| `step1_motor_test` | `step1_motor_test.ino` (Step 6) |
+| `step2_sensor_test` | `step2_sensor_test.ino` (Step 8) |
+| `base_code` | `step3_obstacle_car.ino` (Step 9) |
+| `upgraded_code` | `step4_obstacle_car_upgraded.ino` (Step 11) |
+
+1. Press **⏮** first, so the time goes back to 0.
+2. In the scene tree on the left, open **DEF CAR Robot** and click **controller**.
+3. Click **Select...**, choose the code, and save the world with **Ctrl+S**.
+
+**Change the code.** Webots runs Python, not Arduino C++. So each sketch has a Python twin with the same lines and the same numbers:
+`ROS/controllers/base_code/base_code.py` is `step3_obstacle_car.ino`, and so on.
+Open the `.py` file in any text editor, change it, save it, and press **⏮**. Webots starts your new code.
+When the change works, make the same change in the `.ino` file and upload it to the car.
+
+**Record a video.** `ROS/README.md` has a one-line command for that. Keep the screen on while it records: if the screen goes to sleep, the recording turns black.
+
+More detail, and how the simulator imitates the Arduino: `ROS/README.md`.
+
+---
+
+## 13. Try one yourself: change the turn
+
+A small experiment in the simulator. It takes about 5 minutes, and the answer is a surprise.
+
+The base code turns for `delay(400)`. On your 3-wheel car, that is about **160°**, almost a U-turn.
+A 90° turn sounds better. Test it:
+
+1. Set the code to `base_code` (Section 12). Press **⏮**, then **▶**.
+   Wait for the Console line that starts with `[referee] 90s:`, and write down its 3 numbers: driven, crashes, touching.
+2. Open `ROS/controllers/base_code/base_code.py`. Find `delay(400)` in `turnRight()` and in `turnLeft()`. Change both to `delay(250)` (about 95°). Save.
+3. Press **⏮**, then **▶**. Write down the `[referee] 90s:` numbers again.
+4. Compare. The simulator does exactly the same thing every run, so you should get these numbers:
+
+| Turn | Driven | Crashes | Stuck against something |
+|---|---|---|---|
+| `delay(400)`, about 160° | 28.7 m | 16 | 1 s |
+| `delay(250)`, about 95° | 13.0 m | 6 | 64 s |
+
+The "better" turn made the car get stuck. After a 90° turn, the car drives **along** the wall it just met.
+A wheel rubs the wall, the rubber drags that side back, and the car turns into the wall again.
+The sensor only looks ahead, so it never sees the wall. The big turn points the car away from the wall instead.
+
+It isn't luck. Over 6 starting spots, 4 minutes each:
+
+| Time stuck | Turn 400 ms | Turn 250 ms |
+|---|---|---|
+| Base code | 371 s (26%) | 1196 s (83%) |
+| Upgraded code | 7 s (under 1%) | 20 s (1.4%) |
+
+The upgraded code's stuck check frees the car with either turn. The big turn still crashed a little less: 34 times, against 60.
+So: **with the base code, keep 400 ms.** With the upgraded code, both work. 250 ms gives real 90° turns, which the dead-end exercise (Section 10) needs.
+
+Last, put `delay(400)` back, or try your own number. Change one thing at a time, and measure each time.
+
+---
+
+## 14. Mistakes we made, and how we fixed them
+
+Every project has mistakes. Here are ours, so you can skip them.
+
+1. **Arduino VIN on the L298N 5V screw.** The first wiring fed VIN from the L298N 5 V. VIN needs 7 V or more, so the Arduino ran at about 4 V and could reset when the servo moved.
+   **Fix:** VIN goes to the **+12V** screw (Step 4).
+2. **A turn time made for a 4-wheel car.** `delay(400)` turns a 4-wheel car about 90°. This 3-wheel car pivots on its front wheels, so the same 400 ms turns it about 160°.
+   **Fix:** we measured the turns in the simulator (Step 10). Then we found the big turn helps the base code (mistake 5).
+3. **The first simulation was a different car.** The first model had 2 wheels and other pins (it's kept in `ROS/old_2wd_version/`), and the next one had 4 wheels. Its turns and crashes didn't match the real car.
+   **Fix:** we rebuilt it as this car: one red plate, 2 driven wheels and a caster, the same pins and the same code.
+4. **"The simulator is wrong."** In the simulator, the car stuck on slanted walls. We thought the walls were too grippy, so we tested 3 grip values. The car stuck just as much.
+   **Fix:** the cause was the code, not the simulator. The sensor can't see a slanted wall, because the sound bounces away like light off a mirror. It can't see a box beside the car either. The real HC-SR04 has the same limits. The upgraded code's stuck check frees the car (Step 11).
+5. **"A 90° turn must be better."** With the base code, 90° turns made the car stuck 83% of the time, instead of 26%.
+   **Fix:** keep 400 ms with the base code. Measure before you change (Section 13).
+6. **Looking only straight ahead.** The sound beam is only about 30° wide. A box in front of the car's corner was never "in front" of the sensor, so the corner hit it.
+   **Fix:** the upgraded code looks 35° left and right while it drives (Step 11).
+7. **Corners in the simulator.** The Webots sonar can't hear sound that bounces twice, so it doesn't hear an inside corner. A real HC-SR04 often does.
+   **Remember:** in corners, the simulator is harder than a real room.
+8. **A black recording.** The PC screen went to sleep while the simulator was recording, and the recording turned black after that point.
+   **Fix:** keep the screen on while you record.
 
 ---
 

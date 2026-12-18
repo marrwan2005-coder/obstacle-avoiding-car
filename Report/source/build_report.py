@@ -183,8 +183,8 @@ An L298N driver runs two motors, and three 18650 cells power the car. Before run
 Webots model of the same car, with the same pins and the same code. Each program drove 1,440 s in the
 simulation, from 6 starting spots. The base code crashed 200 times and spent 26% of the time stuck.
 Two small changes, looking around while driving and a stuck check, cut this to 34 crashes and under 1% of the
-time stuck. The simulation also showed that the code’s 400 ms turn spins this 3-wheel car about 161°, so a
-250 ms turn is suggested.</p>
+time stuck. The simulation also showed that the code’s 400 ms turn spins this 3-wheel car about 161°. A
+250 ms turn is suggested for the upgraded code only: with the base code, it raised the time stuck to 83%.</p>
 <p class="keywords"><b>Keywords:</b> Arduino Uno, HC-SR04, L298N, SG90 servo, obstacle avoidance, Webots, simulation</p>
 
 <h2>Contents</h2>
@@ -363,8 +363,8 @@ from the tail swinging round as the car pivots.</p>
   {{turnrows}}
 </table>
 <p>Four wheels scrub sideways when a car spins, which slows the turn. Two wheels and a ball caster spin freely, so
-the same delay turns further. To try it, change <code>delay(400)</code> to <code>delay(250)</code> inside
-<code>turnRight()</code> and <code>turnLeft()</code>. Backing up for 350 ms moves the car 17.7 cm, which is
+the same delay turns further. To try it with the upgraded code, change <code>delay(400)</code> to <code>delay(250)</code> inside
+<code>turnRight()</code> and <code>turnLeft()</code>. Keep 400 ms with the base code: with 250 ms it was stuck 83% of the time, not 26%. Backing up for 350 ms moves the car 17.7 cm, which is
 enough to clear the obstacle before it looks around.</p>
 
 <h1 id="s8"><span class="num">8</span>Limits</h1>
@@ -387,7 +387,7 @@ stuck among boxes and corners. Two small changes, looking while driving and a st
 34 crashes instead of 200, and under 1% of the time stuck.</p>
 <ol>
   <li>Run Step 1 and Step 2 on the real car, and compare with the table in section 6.1.</li>
-  <li>Time a real 400 ms turn on your floor, then set the turn delay (start at 250 ms).</li>
+  <li>Time a real 400 ms turn on your floor, then set the turn delay of the upgraded code (start at 250 ms).</li>
   <li>Upload the upgraded code and count crashes in a room for a few minutes.</li>
   <li>Try the dead-end challenge: turn around when both sides are blocked (the answer is in Appendix A of the
       build guide).</li>

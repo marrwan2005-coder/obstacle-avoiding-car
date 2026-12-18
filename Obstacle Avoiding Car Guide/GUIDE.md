@@ -240,7 +240,7 @@ All of these are in `step3_obstacle_car.ino` (and the same lines in `step4_obsta
 
 | What you see | What to change |
 |---|---|
-| Too slow, or doesn't move on carpet | Charge the battery first. Then raise `speedLeft` and `speedRight`, but not above about 160 (Section 5). Then check the turns again |
+| Too slow, or doesn't move on carpet | Charge the battery first. Then raise `speedLeft` and `speedRight`, but not above about 160 (on 2 cells: about 230, Section 5). Then check the turns again |
 | Drives in a curve **to the right** | The left wheel is faster: lower `speedLeft` by 5–10 |
 | Drives in a curve **to the left** | Lower `speedRight` by 5–10 |
 | Turns **more** than 90° when avoiding | Lower `delay(400)` in `turnRight()` and `turnLeft()`. Try 250: on 3 wheels the simulator turned about 160° with 400 ms, and about 95° with 250 ms. Do this only with the upgraded code (Step 11): the base code gets stuck much more with 90° turns (Section 13) |
@@ -324,6 +324,19 @@ Measure the voltage with a multimeter across the L298N **+12V** and **GND** scre
   Its 5 V regulator (the small black part marked 78M05, near the screw terminals) takes up to 35 V.
   But it gets hot once the servo moves: too hot to touch. That is normal here, and it protects itself from too much heat.
   Don't touch it while the car runs. The Arduino's VIN is fine with 12.6 V.
+
+### Only 2 cells (7.4 V)?
+
+Some holders take only 2 cells. The car still works with the same wires and the same code, but 2 things change.
+
+| Battery state | Voltage (2 cells) |
+|---|---|
+| Full | 8.4 V |
+| Normal | 7.4 V |
+| **Recharge now** | **about 7.0 V** |
+
+- **Speed.** Speed 140 gives the motors only about 3 V, so the car is slow. Set `speedLeft` and `speedRight` to about 230: that gives the same 5 V as speed 140 on 3 cells. Then check the turns again (Step 10).
+- **Recharge early.** The 5 V regulators (on the L298N and on the Arduino) need about 7 V from the battery. Below that, the Arduino can reset and the sensor can read wrong.
 
 ---
 

@@ -31,7 +31,8 @@ One wire needs special care (the **VIN fix**, Step 4), and the guide explains wh
 | `wiring/custom_parts/` | The L298N module and the battery holder as Fritzing parts |
 | `wiring/cable_routes.png` | Top view of the car: where the wire bundles run (Step 12) |
 | `photos/my_car.jpg` | Your car |
-| `tools/` | Small programs that build the PDF, the wiring diagram and the top-view drawing, and check the wiring |
+| `cutting/` | Cut file for the plate and the motor holders, for a laser or a CNC (Appendix C) |
+| `tools/` | Small programs that build the PDF, the wiring diagram, the top-view drawing and the plate cut file, and check the wiring |
 
 ---
 
@@ -39,7 +40,7 @@ One wire needs special care (the **VIN fix**, Step 4), and the guide explains wh
 
 | # | Part | How many | Notes |
 |---|---|---|---|
-| 1 | 2WD robot car chassis kit | 1 | Acrylic plate, 2 yellow TT gear motors, 2 wheels, 1 caster wheel, screws |
+| 1 | 2WD robot car chassis kit | 1 | Acrylic plate, 2 yellow TT gear motors, 2 wheels, 1 caster wheel, screws. No kit? Cut the plate yourself (Appendix C) |
 | 2 | Arduino Uno R3 + USB cable | 1 | The brain |
 | 3 | L298N motor driver module | 1 | Red board with a black heatsink |
 | 4 | HC-SR04 ultrasonic sensor | 1 | The "eyes" |
@@ -110,6 +111,7 @@ Each step names the wires it connects. The numbers match the full wire table in 
 ### Step 1: Build the chassis
 
 1. Screw the 2 motors under the plate with their brackets. Push the wheels onto the motor shafts.
+   No plate? Appendix C shows how to cut one.
 2. Screw on the caster wheel at the other end of the car.
 3. Fix the **battery holder** at the back, the **L298N** in the middle and the **Arduino** on one side. Use screws, spacers or double-sided tape.
    Have a mini breadboard? Stick it on a free spot near the L298N (it has sticky tape on its back).
@@ -618,6 +620,53 @@ Replace the `if`/`else` under `// DECIDE DIRECTION` with:
 - To use these parts in your own drawings, open `wiring/custom_parts/*.fzpz` with **File → Open**. They appear in the **MINE** parts bin.
 - Only the Breadboard view is laid out. The Schematic and PCB views show the same parts, but they are not arranged.
 - To build the diagram again from scratch, run `python tools/fritzing/make_wiring_diagram.py` in this folder. It needs Fritzing installed.
+
+## Appendix C: Cut your own plate
+
+The plate comes in the chassis kit (part 1). Can't buy the kit? Cut the plate yourself. The `cutting/` folder has the files.
+
+![The plate and its 4 motor holders, all 3 mm acrylic](cutting/obstacle_car_plate.png)
+
+| File | What it is |
+|---|---|
+| `cutting/obstacle_car_plate.dxf` | The cut file for a laser cutter or a CNC router. Sizes in millimetres |
+| `cutting/obstacle_car_plate_1to1.pdf` | The same drawing on A4 paper, at real size |
+| `tools/make_plate.py` | The program that draws and checks the 3 files |
+
+**What it is.** A copy of the common 2WD kit plate: 210 × 150 mm, with the same outline, holes and slots.
+The maker never published a drawing, so it was measured from photos of the plate. Every hole can be off by about 0.5 mm.
+It also has the **4 motor holders** (the T-shaped pieces). All the parts fit on a 280 × 155 mm sheet of **3 mm acrylic**.
+
+The DXF has 2 layers:
+
+- **CUT**: cut all the way through. Cut the holes first and the outline last, so the plate does not move. Most laser software does this by itself.
+- **ENGRAVE**: the name across the middle. Engrave it lightly, or switch the layer off.
+
+**How the holders work.** Each motor uses 2 holders. The inner holder goes down through the holder slot. The outer one sits in the small notch in the plate edge.
+The wide top of each holder rests on the plate. Two M3 bolts, 30 mm long, go through holder, motor and holder, with a nut on the end.
+The cross-shaped hole above each motor is for a speed-sensor disc. You don't need it for this car.
+
+**1. Do the paper test first.** Print the PDF at **100 %** ("Actual size", not "Fit to page").
+Measure the black bar on the page. It must be 50 mm. If it isn't, fix the print setting before you go on.
+Cut out the paper plate. Lay your motors, wheels and boards on it, and check that the holes line up.
+
+**2. Laser cutter (best).** A laser cuts acrylic with smooth, clear edges. Use **cast** acrylic, 3 mm thick, and leave its protective film on while it cuts.
+No laser at home? A makerspace, a FabLab or a laser-cutting shop can cut it. Send them the DXF and say: "3 mm acrylic, cut the CUT layer, engrave the ENGRAVE layer".
+
+**3. CNC router.** It works too, with a few changes:
+
+- Use a **2 mm single-flute bit made for plastic** ("O-flute"). Drill the 2 mm and 2.5 mm holes; the bit is too big to cut around them.
+- Inside corners come out slightly round, because the bit is round. The parts still fit.
+- Keep the plate on the bed with **tabs**, so it doesn't fly off at the end. Cut the inside shapes first and the outline last.
+- Plunge slowly and move fast enough that the plastic chips instead of melting. Blow or vacuum the chips away.
+
+**4. No machine?** Glue the paper print onto the acrylic, or onto 3–4 mm plywood. Drill the round holes, cut the outline with a fret saw, and file the edges smooth.
+
+> **Safety:** wear safety glasses. Never leave a laser running alone: acrylic can catch fire.
+
+**Change the plate.** Edit the numbers at the top of `tools/make_plate.py`, then run `python tools/make_plate.py` in this folder.
+It checks the plate before it writes the files: holes too close, motor fit, wheel clearance.
+If something is wrong, it stops and says what. It needs `pip install ezdxf shapely matplotlib`.
 
 ## Author
 

@@ -47,7 +47,7 @@ img[alt^="Top view"] { max-height: 150mm; }
 """
 
 # start these sections on a new page (matched on the heading text)
-NEW_PAGE = ("3. The wiring diagram", "Step 12: Tidy the wires", "6. Full wire table", "Appendix A")
+NEW_PAGE = ("3. The wiring diagram", "Step 12: Tidy the wires", "6. Full wire table", "Appendix A", "Appendix C")
 
 
 def build():
@@ -55,7 +55,7 @@ def build():
     for t in NEW_PAGE:
         body, n = re.subn(rf"<(h[23])>({re.escape(t)}[^<]*)</\1>", r'<\1 class="newpage">\2</\1>', body)
         assert n == 1, f"heading not found once: {t}"
-    code = ['<h2 class="newpage">Appendix C: The code</h2>',
+    code = ['<h2 class="newpage">Appendix D: The code</h2>',
             "<p>The 4 sketches from the <code>code/</code> folder, in the order you upload them.</p>"]
     for path in SKETCHES:
         rel = os.path.relpath(path, ROOT).replace("\\", "/")

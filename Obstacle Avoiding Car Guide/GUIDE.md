@@ -582,7 +582,7 @@ Every project has mistakes. Here are ours, so you can skip them.
    **Fix:** VIN goes to the **+12V** screw (Step 4).
 2. **A turn time made for a 4-wheel car.** `delay(400)` turns a 4-wheel car about 90°. This 3-wheel car pivots on its front wheels, so the same 400 ms turns it about 160°.
    **Fix:** we measured the turns in the simulator (Step 10). Then we found the big turn helps the base code (mistake 5).
-3. **The first simulation was a different car.** The first model had 2 wheels and other pins (it's kept in `ROS/old_2wd_version/`), and the next one had 4 wheels. Its turns and crashes didn't match the real car.
+3. **The first simulation was a different car.** The first model had 2 wheels and other pins, and the next one had 4 wheels. Its turns and crashes didn't match the real car.
    **Fix:** we rebuilt it as this car: one red plate, 2 driven wheels and a caster, the same pins and the same code.
 4. **"The simulator is wrong."** In the simulator, the car stuck on slanted walls. We thought the walls were too grippy, so we tested 3 grip values. The car stuck just as much.
    **Fix:** the cause was the code, not the simulator. The sensor can't see a slanted wall, because the sound bounces away like light off a mirror. It can't see a box beside the car either. The real HC-SR04 has the same limits. The upgraded code's stuck check frees the car (Step 11).

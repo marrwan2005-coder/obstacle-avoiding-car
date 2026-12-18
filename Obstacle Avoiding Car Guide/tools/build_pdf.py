@@ -61,7 +61,10 @@ def build():
         rel = os.path.relpath(path, ROOT).replace("\\", "/")
         code.append(f'<div class="sketch"><h3>{html.escape(rel)}</h3><pre><code>'
                     f'{html.escape(open(path, encoding="utf-8").read())}</code></pre></div>')
-    doc = f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}{"".join(code)}</body></html>'
+    meta = ('<title>Obstacle-Avoiding Car: Build Guide</title><meta name="author" content="Marrwan Gamal Danewar">'
+            '<meta name="description" content="Build guide, New Mansoura University. Supervised by Dr. Mohamed Eleraky and Eng. Yousef Gabr. '
+            '(c) 2026 Marrwan Gamal Danewar. All rights reserved.">')
+    doc = f'<html lang="en"><head><meta charset="utf-8">{meta}<style>{CSS}</style></head><body>{body}{"".join(code)}</body></html>'
     HTML(string=doc, base_url=ROOT + "/").write_pdf(PDF)
     return body
 

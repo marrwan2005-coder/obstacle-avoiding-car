@@ -84,7 +84,7 @@ Your car pivots on its 2 front wheels while the caster slides, so the same `dela
 | `backward()` 350 ms | (not measured) | 18 cm |
 | driving speed at 140 | (not measured) | 0.5 m/s |
 
-So on your real car, a turn of about 90° probably needs a shorter delay. Try `delay(250)` first (see "Calibrate" below).
+So on your real car, a turn of about 90° probably needs a shorter delay. Try `delay(250)` first, but only with the upgraded code (see "Calibrate" below). With your base code, keep 400 ms: in the simulator, 90° turns left it stuck 83% of the time instead of 26%.
 
 ### What the simulation found
 
@@ -171,7 +171,7 @@ $env:RC_TEST_SECONDS="90"; $env:RC_VIDEO="$PWD\video\my_run.mp4"; & "$env:LOCALA
 
 1. **Motor test.** Upload the guide's `step1_motor_test.ino`: forward 2 s, backward 2 s, right 1.5 s, left 1.5 s. Run it first. Both wheels must match each step.
 2. **Drives straight?** If it curves, lower the speed of the faster side: `speedLeft` or `speedRight` (that's why the code has two).
-3. **Turn size.** A turn should be about 90°. Too much: lower `delay(400)` in `turnRight()`/`turnLeft()`. Too little: raise it. On 3 wheels, 400 ms is probably too much: the simulation turns about 160°. Try 250 first. Floor type matters: tiles slip more than carpet.
+3. **Turn size.** A turn should be about 90°. Too much: lower `delay(400)` in `turnRight()`/`turnLeft()`. Too little: raise it. On 3 wheels, 400 ms is probably too much: the simulation turns about 160°. Try 250 first, with the upgraded code only. The base code needs the big turn to get away from walls. Floor type matters: tiles slip more than carpet.
 4. **Looking the right way?** `lookRight()` uses `write(10)`. If the sensor looks left instead, swap 10 and 170.
 
 If the Arduino resets when the servo moves, do the VIN fix above first. If it still resets, put an electrolytic capacitor (470 µF, rated 16 V or more) across the breadboard 5V and GND rows. The leg next to the stripe (−) goes to GND, the long leg (+) to 5V. Backwards, it can burst. It smooths the servo and sensor supply.

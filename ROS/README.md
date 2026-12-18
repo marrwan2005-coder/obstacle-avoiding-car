@@ -61,8 +61,9 @@ ROS/
 
 Do the same 4 steps, but pick **step1_motor_test** or **step2_sensor_test**.
 
-- **Step 1** drives on the floor here (on the real car the wheels are in the air). It goes forward 1 m, back 1 m to the start, then spins right and left. The Console prints each move.
-- **Step 2** keeps the motors off. The sensor looks right, then left, then straight, and prints the distance 4 times a second. At the normal start it faces open space, so it prints 200 (no echo). Hold **Shift** and drag the car near a box to see the number change. That is your "hand in front of the sensor".
+- **Step 1** drives on the floor here (on the real car the wheels are in the air). It goes forward 1 m, back 1 m, then spins right and left. The Console prints each move.
+  From the normal start it bumps into the small green cylinder after about 70 cm. That's fine: this test only checks that the wheels turn the right way. For a clean run, hold **Shift** and drag the car to open floor first (**⏮ reset** puts it back).
+- **Step 2** keeps the motors off. The sensor looks right, then left, then straight, and prints the distance 4 times a second. At the normal start it looks across the arena, so it prints about 252 cm: the far wall. (200 would mean no echo at all.) Hold **Shift** and drag the car near a box to see the number change. That is your "hand in front of the sensor".
 
 ### How the simulation runs Arduino code
 

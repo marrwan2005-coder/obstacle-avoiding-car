@@ -523,6 +523,8 @@ It runs the same code as the real car. So you can try a change safely before you
 2. In the scene tree on the left, open **DEF CAR Robot** and click **controller**.
 3. Click **Select...**, choose the code, and save the world with **Ctrl+S**.
 
+`step1_motor_test` bumps into the small green cylinder from the normal start. That's fine: it only checks that the wheels turn the right way. For a clean run, hold **Shift** and drag the car to open floor first. **⏮** puts it back.
+
 **Change the code.** Webots runs Python, not Arduino C++. So each sketch has a Python twin with the same lines and the same numbers:
 `ROS/controllers/base_code/base_code.py` is `step3_obstacle_car.ino`, and so on.
 Open the `.py` file in any text editor, change it, save it, and press **⏮**. Webots starts your new code.

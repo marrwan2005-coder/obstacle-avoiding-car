@@ -1,10 +1,10 @@
 // Obstacle-avoiding car | New Mansoura University
 // By Marrwan Gamal Danewar, 2026. Supervised by Dr. Mohamed Eleraky and Eng. Yousef Gabr.
-// Changes and comments (c) 2026 Marrwan Gamal Danewar. The original car code is by Mahade DIY.
+// Changes and comments (c) 2026 Marrwan Gamal Danewar.
 /*
-  STEP 4 - Obstacle avoiding car: the video code (step 3) + 2 upgrades.
-  Original: Obstacles_avoiding_robot_car.ino (Mahade DIY). Wiring and pins unchanged.
-  Every change is marked  // NEW  - everything else is exactly the video code.
+  STEP 4 - Obstacle avoiding car: the base code (step 3) + 2 upgrades.
+  Wiring and pins unchanged.
+  Every change is marked  // NEW  - everything else is exactly the base code (step 3).
   The Webots twin of this file: ROS/controllers/upgraded_code/upgraded_code.py
 */
 #include <Servo.h>

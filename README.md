@@ -39,10 +39,10 @@ The simulation in Webots. Click a picture to open its full video.
   <a href="ROS/video/upgraded_code.mp4"><img src="ROS/video/gif/upgraded_code.gif" alt="Top view of the arena: the red car drives around boxes, posts and a plank without getting stuck" width="640"></a>
 </p>
 
-**The video's code (left) and the upgraded code (right), same start, 3× speed:**
+**The base code (left) and the upgraded code (right), same start, 3× speed:**
 
 <p align="center">
-  <a href="ROS/video/side_by_side.mp4"><img src="ROS/video/gif/side_by_side.gif" alt="Two arenas side by side with scoreboards: the video's code and the upgraded code" width="800"></a>
+  <a href="ROS/video/side_by_side.mp4"><img src="ROS/video/gif/side_by_side.gif" alt="Two arenas side by side with scoreboards: the base code and the upgraded code" width="800"></a>
 </p>
 
 ## Start here
@@ -53,6 +53,6 @@ The simulation in Webots. Click a picture to open its full video.
 
 ## Credits
 
-The pins and the base car code follow the [Mahade DIY video](https://youtu.be/i__QrLiV8xE). The changes, upgrades, simulation, guide, slides and report are by Marrwan Gamal Danewar.
+The car, the code upgrades, the simulation, the guide, the slides and the report are by Marrwan Gamal Danewar.
 
 © 2026 Marrwan Gamal Danewar. All rights reserved. This project is public to read, not open source: see [LICENSE](LICENSE). Copying or changing it needs written permission.

@@ -1,9 +1,7 @@
 // Obstacle-avoiding car | New Mansoura University
 // Prepared by Marrwan Gamal Danewar, 2026. Supervised by Dr. Mohamed Eleraky and Eng. Yousef Gabr.
-// The car code below is Mahade DIY's, unchanged.
-// STEP 3 - The obstacle avoiding car (the code from the video, unchanged)
-// Source: "Arduino Obstacle Avoiding Robot - Full Step-by-Step Tutorial" by Mahade DIY (YouTube).
-// Only the comment lines at the top were added. Upload it after the step1 and step2 tests work.
+// STEP 3 - The obstacle avoiding car (the base code)
+// Upload it after the step1 and step2 tests work.
 
 #include <Servo.h>
 

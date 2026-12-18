@@ -18,9 +18,9 @@ FONT = "Segoe UI, Arial, sans-serif"
 
 # measured in the Webots simulation (see the report's Results and Turning sections)
 DATA = {
-    "crashes": {"Video code": (118, 73, 9), "Upgraded code": (23, 6, 5)},   # front, back, side
-    "stuck_s": {"Video code": 371, "Upgraded code": 7},                     # of 1,440 s
-    "distance_m": {"Video code": 426, "Upgraded code": 374},
+    "crashes": {"Base code": (118, 73, 9), "Upgraded code": (23, 6, 5)},   # front, back, side
+    "stuck_s": {"Base code": 371, "Upgraded code": 7},                     # of 1,440 s
+    "distance_m": {"Base code": 426, "Upgraded code": 374},
     "turn_right": {200: 69.2, 250: 97.2, 300: 118.9, 400: 160.6, 900: 354.2},
     "turn_left": {200: 75.5, 250: 95.6, 300: 114.7, 400: 161.9},
 }
@@ -183,7 +183,7 @@ def ray(x, y, deg, length, color, width=2.4, dash=None):
 
 def fig_scan():
     b = ""
-    for px, title in ((0, "When something is close (video code)"), (395, "While driving (upgraded code)")):
+    for px, title in ((0, "When something is close (base code)"), (395, "While driving (upgraded code)")):
         b += f'<rect x="{px + 4}" y="4" width="381" height="322" rx="10" fill="#FAFAFB" stroke="{RULE}"/>'
         b += T(px + 194, 30, title, 13.5, "middle", "600")
     # (a) look right, then left
@@ -344,7 +344,7 @@ def fig_results():
         ax.set_ylim(0, max(vals) * 1.32)
     for ax in axs:
         ax.tick_params(axis="x", labelsize=9, colors=INK)
-    _savefig(fig, "fig_results.svg", "Driving results: video code against upgraded code")
+    _savefig(fig, "fig_results.svg", "Driving results: base code against upgraded code")
     plt.close(fig)
 
 
@@ -358,7 +358,7 @@ def fig_turns():
     ax.plot(list(l), list(l.values()), "--s", color=SIG, lw=1.6, ms=5.5, label="turn left")
     ax.annotate("250 ms: about 96°", xy=(250, 96), xytext=(300, 30), fontsize=9.5, color=INK, fontweight="bold",
                 arrowprops={"arrowstyle": "-", "color": INK, "lw": 0.8})
-    ax.annotate("400 ms (the video): about 161°", xy=(400, 161), xytext=(470, 122), fontsize=9.5, color=INK,
+    ax.annotate("400 ms (in the code): about 161°", xy=(400, 161), xytext=(470, 122), fontsize=9.5, color=INK,
                 fontweight="bold", arrowprops={"arrowstyle": "-", "color": INK, "lw": 0.8})
     ax.set_xlim(150, 950)
     ax.set_ylim(0, 380)
@@ -389,7 +389,6 @@ def photo_pairs():
         exif[0x010E] = "Obstacle-avoiding car, New Mansoura University."      # ImageDescription
         out.save(os.path.join(OUT, name), quality=90, optimize=True, progressive=True, exif=exif)
     real = Image.open(os.path.join(ROOT, "Obstacle Avoiding Car Guide", "photos", "my_car.jpg"))
-    real = real.crop((0, 330, 900, 1110))                  # the car, without most of the street
     pair(real, Image.open(os.path.join(ROOT, "Lesson", "img", "sim_car.jpg")), "twin.jpg")
     pair(Image.open(os.path.join(ROOT, "Lesson", "img", "step1.jpg")),
          Image.open(os.path.join(ROOT, "Lesson", "img", "step2.jpg")), "tests.jpg")

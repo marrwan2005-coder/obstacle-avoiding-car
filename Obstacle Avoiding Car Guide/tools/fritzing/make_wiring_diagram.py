@@ -60,8 +60,8 @@ wires = [
     W("servo", "connector0", "bb", "G1", "#8c3b00", ("h", [943, 95, 1085, 330]), "24 servo - to GND"),
 ]
 notes = [
-    dict(x=0, y=0, w=320, h=80, lines=["<b>Obstacle-avoiding car: wiring</b>", "Pins from the Mahade DIY video.",
-         "One change: Arduino VIN goes to L298N +12V.", "By Marrwan Gamal Danewar, New Mansoura University."]),
+    dict(x=0, y=0, w=320, h=80, lines=["<b>Obstacle-avoiding car: wiring</b>", "Pins match the sketches in code/.",
+         "Arduino VIN goes to the L298N +12V screw.", "By Marrwan Gamal Danewar, New Mansoura University."]),
     dict(x=10, y=290, w=236, h=90, lines=["<b>Before wiring:</b> pull the ENA and ENB", "jumper caps off the L298N.",
          "Wire ENA/ENB on the IN1-IN4 row,", "never on the 5V pins behind them.", "Keep the 5V-EN jumper on."]),
     dict(x=880, y=615, w=230, h=48, lines=["<b>Breadboard</b>, top row:", "left 5 holes = GND, right 5 holes = 5V."]),

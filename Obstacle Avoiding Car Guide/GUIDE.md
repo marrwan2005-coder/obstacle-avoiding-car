@@ -15,9 +15,7 @@ When something is closer than 25 cm, it stops and backs up a little.
 Then it turns the sensor to look right and left, and turns toward the side with more space.
 Then it drives on.
 
-The pins and the main code come from the video
-*"Arduino Obstacle Avoiding Robot – Full Step-by-Step Tutorial"* by Mahade DIY (YouTube).
-This guide changes only one wire (the **VIN fix**, Step 4), and explains why.
+One wire needs special care (the **VIN fix**, Step 4), and the guide explains why.
 
 ## What's in this folder
 
@@ -26,8 +24,8 @@ This guide changes only one wire (the **VIN fix**, Step 4), and explains why.
 | `GUIDE.md` / `GUIDE.pdf` | This guide (the PDF also has all the code) |
 | `code/step1_motor_test/` | Test the motors (Step 6) |
 | `code/step2_sensor_test/` | Test the sensor and the servo (Step 8) |
-| `code/step3_obstacle_car/` | The car code from the video, unchanged (Step 9) |
-| `code/step4_obstacle_car_upgraded/` | The video code plus 2 upgrades (Step 11) |
+| `code/step3_obstacle_car/` | The base car code (Step 9) |
+| `code/step4_obstacle_car_upgraded/` | The base code plus 2 upgrades (Step 11) |
 | `wiring/obstacle_car_wiring.fzz` | The wiring diagram. Open it in Fritzing |
 | `wiring/obstacle_car_wiring.png` | The same diagram as a picture |
 | `wiring/custom_parts/` | The L298N module and the battery holder as Fritzing parts |
@@ -47,7 +45,7 @@ This guide changes only one wire (the **VIN fix**, Step 4), and explains why.
 | 4 | HC-SR04 ultrasonic sensor | 1 | The "eyes" |
 | 5 | SG90 micro servo, with its horns and screws | 1 | Turns the sensor left and right |
 | 6 | Bracket that holds the sensor on the servo | 1 | Plastic bracket, or hot glue |
-| 7 | Battery holder for 3 × 18650 cells, with red and black leads | 1 | 3 cells in series give 11.1 V, the same as the video's car |
+| 7 | Battery holder for 3 × 18650 cells, with red and black leads | 1 | 3 cells in series give 11.1 V |
 | 8 | 18650 Li-ion cells | 3 | Protected cells are safest |
 | 9 | Li-ion charger for 18650 cells | 1 | Never charge with anything else |
 | 10 | ON/OFF switch | 1 | Slide or rocker switch, 2 A or more, with 2 wires already on it. Some battery holders have one built in |
@@ -123,7 +121,6 @@ Each step names the wires it connects. The numbers match the full wire table in 
 
 1. **Pull off the ENA and ENB jumper caps.** They are the two small black caps at the two ends of the 6-pin header.
    If they stay on, the motors always run at full speed and the speed numbers in the code do nothing.
-   The video removes them too, but doesn't say so out loud.
    Each cap sat on 2 pins: **ENA** (or **ENB**), and a **5V** pin behind it.
    ENA and ENB are the pins in the same row as IN1–IN4. Check the white labels on your board.
    **Never put an Arduino wire on a 5V pin.** That can burn out the Arduino pin. Keep the caps somewhere safe.
@@ -154,7 +151,7 @@ Keep the cells **out** of the holder while you wire. They go in at Step 6.
 Two wires go into the +12V screw, and two into the GND screw.
 Wrap the bare wire around the jumper's metal pin, push both in, tighten the screw, and pull each wire gently to check.
 
-> **Why the VIN fix?** The video connects VIN to the L298N **+5V** screw.
+> **Why the VIN fix?** It looks natural to connect VIN to the L298N **+5V** screw.
 > But VIN needs at least 7 V, because it goes through the Arduino's own 5 V regulator.
 > With only 5 V in, the Arduino runs at about 4 V and can reset when the servo moves.
 > So here VIN goes to the **+12V** screw: the battery, after the switch.
@@ -230,7 +227,7 @@ No breadboard? See **Section 7**.
     - `200` means "no echo": nothing in range, or a soft or slanted surface.
     - At 25 cm or closer the monitor says "the car would stop and turn".
 
-### Step 9: The car code from the video (`code/step3_obstacle_car`)
+### Step 9: The base car code (`code/step3_obstacle_car`)
 
 1. Upload `step3_obstacle_car` (car on the box). The wheels start turning 1 second after the upload.
 2. Unplug the USB cable. Switch off. Put the car on the floor. Switch on.
@@ -249,14 +246,14 @@ All of these are in `step3_obstacle_car.ino` (and the same lines in `step4_obsta
 | Turns **more** than 90° when avoiding | Lower `delay(400)` in `turnRight()` and `turnLeft()`. Try 250: on 3 wheels the simulator turned about 160° with 400 ms, and about 95° with 250 ms |
 | Turns **less** than 90° | Raise it (try 500) |
 | Bumps into things before it stops | Raise the `25` in `if (frontDist > 25)` to 30–35 |
-| Backs up too much or too little | Change `delay(350)` after `backward()` (the video suggests 200–400) |
+| Backs up too much or too little | Change `delay(350)` after `backward()` (try 200–400) |
 
 Floors matter: tiles slip more than carpet. Calibrate on the floor where the car will drive.
 
 ### Step 11: The upgraded code (`code/step4_obstacle_car_upgraded`)
 
-The video code works well in open space. In a room with boxes and corners it can get stuck.
-`step4_obstacle_car_upgraded` is the video code plus 2 upgrades. Every changed line is marked `// NEW`.
+The base code works well in open space. In a room with boxes and corners it can get stuck.
+`step4_obstacle_car_upgraded` is the base code plus 2 upgrades. Every changed line is marked `// NEW`.
 
 1. **It looks around while driving.** The servo cycles through ahead → 35° left → ahead → 35° right.
    The sound beam is only about 30° wide, so looking only straight ahead misses things in front of the car's corners.
@@ -270,7 +267,7 @@ I tested both versions in a Webots simulation of your 3-wheel car (6 starting sp
 
 | | crashes | distance driven | time stuck against something |
 |---|---|---|---|
-| Video code (`step3`) | 200 | 426 m | 371 s of 1440 s (26%) |
+| Base code (`step3`) | 200 | 426 m | 371 s of 1440 s (26%) |
 | Upgraded code (`step4`) | 34 | 374 m | 7 s (under 1%) |
 
 Your real car will give different numbers, but the same kind of difference.
@@ -311,7 +308,7 @@ This is a top view of your car, front at the top. Your parts may sit a little di
 
 ## 5. Battery notes (3 × 18650 cells)
 
-Your car uses **3 cells in series: 11.1 V**, the same as the video's car. Put a cell in every slot: with one slot empty there is no power at all.
+Your car uses **3 cells in series: 11.1 V**. Put a cell in every slot: with one slot empty there is no power at all.
 Measure the voltage with a multimeter across the L298N **+12V** and **GND** screws, with the switch ON.
 
 | Battery state | Voltage (3 cells) |

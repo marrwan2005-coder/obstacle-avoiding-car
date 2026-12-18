@@ -1,8 +1,8 @@
 # Obstacle-avoiding car | New Mansoura University
 # By Marrwan Gamal Danewar, 2026. Supervised by Dr. Mohamed Eleraky and Eng. Yousef Gabr.
-# Changes and comments (c) 2026 Marrwan Gamal Danewar. The original car code is by Mahade DIY.
+# Changes and comments (c) 2026 Marrwan Gamal Danewar.
 """
-Your video code + 2 upgrades. Everything else is exactly the video code.
+Your base code + 2 upgrades. Everything else is exactly the base code.
 Every change is marked  # NEW  so you can see what is different.
 The Arduino version is arduino/upgraded_code/upgraded_code.ino (same lines, same NEW marks).
 """

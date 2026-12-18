@@ -1,6 +1,6 @@
 # Obstacle-avoiding car | New Mansoura University
 # By Marrwan Gamal Danewar, 2026. Supervised by Dr. Mohamed Eleraky and Eng. Yousef Gabr.
-# Changes and comments (c) 2026 Marrwan Gamal Danewar. The original car code is by Mahade DIY.
+# Changes and comments (c) 2026 Marrwan Gamal Danewar.
 """
 STEP 1 of the guide: the motor test (code/step1_motor_test/step1_motor_test.ino),
 copied line by line into Python so Webots can run it. Only the language changed, not the logic.

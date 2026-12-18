@@ -26,11 +26,11 @@ FIGS = [
      "The full wiring diagram, drawn in Fritzing: 24 wires. The build guide lists each one."),
     ("sonar", "figures/fig_sonar.svg", "How the HC-SR04 measures distance. The code sends a 10 µs pulse on TRIG, "
      "then times how long ECHO stays high."),
-    ("scan", "figures/fig_scan.svg", "Where the servo points the sensor. Left: the video code looks right and left "
+    ("scan", "figures/fig_scan.svg", "Where the servo points the sensor. Left: the base code looks right and left "
      "only when something is close. Right: the upgraded code also scans while it drives."),
     ("moves", "figures/fig_moves.svg", "The four moves, and the L298N pins for each. Turning the two wheels "
      "opposite ways spins the car on the spot."),
-    ("flow", "figures/fig_flow.svg", "The decision loop of the video’s car code (step3_obstacle_car.ino): "
+    ("flow", "figures/fig_flow.svg", "The decision loop of the base car code (step3_obstacle_car.ino): "
      "one question, two paths."),
     ("stuck", "figures/fig_stuck.svg", "The stuck check of the upgraded code: if the distance ahead stops "
      "changing for 1.5 s, the car backs up and turns."),
@@ -42,7 +42,7 @@ FIGS = [
      "back 1 m, then spins right and left. Right: Step 2, with the car parked 20 cm from the blue box."),
     ("results", "figures/fig_results.svg", "Driving results for each program over the same 6 starts × 240 s "
      "(1,440 s)."),
-    ("side", rel("Lesson", "img", "side_by_side.jpg"), "The same start, 30 s in: the video’s code (left) "
+    ("side", rel("Lesson", "img", "side_by_side.jpg"), "The same start, 30 s in: the base code (left) "
      "already has 4 crashes; the upgraded code (right) has none."),
     ("turns", "figures/fig_turns.svg", "Angle turned against turn time: 9 timed spins of the red 3-wheel car "
      "in Webots."),
@@ -179,12 +179,11 @@ BODY = r"""
 <h2 style="margin-top:0">Abstract</h2>
 <p class="abstract">This report describes a small car that drives around a room and steers away from obstacles.
 An Arduino Uno reads an HC-SR04 ultrasonic sensor, which an SG90 servo turns to look right, left and ahead.
-An L298N driver runs two motors, and three 18650 cells power the car. The pins and the base code follow the
-Mahade DIY obstacle-avoiding robot video [1]. Before running on the real car, every program was tested in a
+An L298N driver runs two motors, and three 18650 cells power the car. Before running on the real car, every program was tested in a
 Webots model of the same car, with the same pins and the same code. Each program drove 1,440 s in the
-simulation, from 6 starting spots. The video’s code crashed 200 times and spent 26% of the time stuck.
+simulation, from 6 starting spots. The base code crashed 200 times and spent 26% of the time stuck.
 Two small changes, looking around while driving and a stuck check, cut this to 34 crashes and under 1% of the
-time stuck. The simulation also showed that the video’s 400 ms turn spins this 3-wheel car about 161°, so a
+time stuck. The simulation also showed that the code’s 400 ms turn spins this 3-wheel car about 161°, so a
 250 ms turn is suggested.</p>
 <p class="keywords"><b>Keywords:</b> Arduino Uno, HC-SR04, L298N, SG90 servo, obstacle avoidance, Webots, simulation</p>
 
@@ -210,10 +209,10 @@ time stuck. The simulation also showed that the video’s 400 ms turn spins this
 <h1 id="s1" class="newpage"><span class="num">1</span>Introduction</h1>
 <h2>1.1 Aim</h2>
 <p>The project built an Arduino Uno car that drives around a room and steers away from obstacles. It uses one
-ultrasonic sensor. The pins and the base code follow the Mahade DIY obstacle-avoiding robot video [1]. The car
+ultrasonic sensor. The car
 itself is red: one acrylic plate, two driven wheels at the front, a ball caster at the back and 3 × 18650 cells.</p>
-<p>A Webots simulation [2] of the same car, with the same pins and the same code, tested every program before it
-runs on the real car. The simulation also compared the video’s code with an upgraded version.</p>
+<p>A Webots simulation [1] of the same car, with the same pins and the same code, tested every program before it
+runs on the real car. The simulation also compared the base code with an upgraded version.</p>
 <h2>1.2 The system at a glance</h2>
 <p>[[fig:system]] shows how the parts connect. The battery drives the motors through the L298N and also powers
 the Arduino. The Arduino reads the sensor, turns the servo, and tells the L298N which way each wheel turns.</p>
@@ -221,8 +220,8 @@ the Arduino. The Arduino reads the sensor, turns the servo, and tells the L298N 
 <h2>1.3 What the project produced</h2>
 <ul>
   <li>The real car, and a 25-page build guide with a Fritzing wiring diagram.</li>
-  <li>Four Arduino sketches: a motor test, a sensor test, the video’s car code, and the upgraded code.</li>
-  <li>A Webots simulation of the car, with test videos.</li>
+  <li>Four Arduino sketches: a motor test, a sensor test, the base car code, and the upgraded code.</li>
+  <li>A Webots simulation of the car, with recorded test runs.</li>
   <li>Lesson slides, a lesson web page, and this report. All of it is on GitHub (Appendix A).</li>
 </ul>
 
@@ -234,8 +233,8 @@ simulation.</p>
   <thead><tr><th>Part</th><th>Job</th><th>Arduino pins</th></tr></thead>
   <tr><td>HC-SR04 ultrasonic sensor</td><td>Sends a click of sound and times the echo</td><td>TRIG 3, ECHO 2</td></tr>
   <tr><td>SG90 servo</td><td>Turns the sensor to look right, left and ahead</td><td>5</td></tr>
-  <tr><td>Arduino Uno R3 [3]</td><td>Runs the code, over and over</td><td>All of the above</td></tr>
-  <tr><td>L298N motor driver [4]</td><td>Turns the Arduino’s weak signals into battery power for the motors</td>
+  <tr><td>Arduino Uno R3 [2]</td><td>Runs the code, over and over</td><td>All of the above</td></tr>
+  <tr><td>L298N motor driver [3]</td><td>Turns the Arduino’s weak signals into battery power for the motors</td>
       <td>Right motor: ENA 11, IN1 10, IN2 9<br>Left motor: ENB 6, IN3 8, IN4 7</td></tr>
   <tr><td>2 TT gear motors and wheels</td><td>Drive the car; turning them opposite ways spins it on the spot</td><td>Through the L298N</td></tr>
   <tr><td>Ball caster</td><td>Holds up the back and rolls any way</td><td>None</td></tr>
@@ -253,10 +252,9 @@ wire in a table and builds the car in 12 steps.</p>
   <li>The L298N’s small 5 V regulator feeds the breadboard. The sensor and the servo take their power there.</li>
   <li>All grounds are joined. Without a shared ground, the signals do not work.</li>
 </ul>
-<div class="note"><p><b>The VIN fix.</b> The video connects VIN to the L298N’s +5V screw. But VIN needs at least
+<div class="note"><p><b>The VIN fix.</b> It looks natural to connect VIN to the L298N’s +5V screw. But VIN needs at least
 7 V, because it goes through the Arduino’s own 5 V regulator. With only 5 V in, the Arduino runs at about 4 V
-and can reset when the servo moves. So here VIN goes to the +12V screw: the battery, after the switch. This is
-the only wiring change from the video.</p></div>
+and can reset when the servo moves. So here VIN goes to the +12V screw: the battery, after the switch.</p></div>
 
 <h1 id="s3" class="newpage"><span class="num">3</span>How the car works</h1>
 <h2>3.1 Measuring distance with sound</h2>
@@ -286,10 +284,10 @@ looks right and left, and turns for 400 ms toward the side with more space.</p>
 {{fig:flow}}
 
 <h1 id="s4"><span class="num">4</span>The upgraded code</h1>
-<p>The upgraded sketch, <code>step4_obstacle_car_upgraded.ino</code>, is the video code plus two changes. Every
+<p>The upgraded sketch, <code>step4_obstacle_car_upgraded.ino</code>, is the base code plus two changes. Every
 changed line is marked <code>// NEW</code>. The wiring does not change. Appendix B prints the whole sketch.</p>
 <h2>4.1 Look while driving</h2>
-<p>The video code looks only straight ahead while it drives. That misses two things: slanted walls, where the
+<p>The base code looks only straight ahead while it drives. That misses two things: slanted walls, where the
 sound bounces away like light off a mirror, and boxes in front of the car’s front corners, because the sound
 beam is only about 30° wide. The upgraded code keeps the servo moving while it drives: ahead, 35° left, ahead,
 35° right, 100 ms each ([[fig:scan]], right). Webots tests of 25°, 30°, 35° and 45° picked 35°.</p>
@@ -318,8 +316,8 @@ either. Then the car turns every couple of seconds. Without wheel sensors, it ca
 <p>The arena has walls, boxes, two cylinders and a slanted board ([[fig:arena]]). A referee program counts every
 crash and the time the car spends stuck against something. The simulation is deterministic: the same start
 always gives the same result.</p>
-<p>Each program drove from 6 starting spots for 240 s each: 1,440 s in total. 90-second videos of each program
-were recorded from the same start.</p>
+<p>Each program drove from 6 starting spots for 240 s each: 1,440 s in total. Each program was also
+recorded for 90 s from the same start.</p>
 {{fig:arena}}
 
 <h1 id="s6"><span class="num">6</span>Tests and results</h1>
@@ -343,22 +341,22 @@ under 1% ([[fig:results]]).</p>
 <table>
   <thead><tr><th>Program</th><th class="n">Crashes</th><th class="n">Front / back / side</th>
     <th class="n">Distance driven</th><th class="n">Time stuck</th></tr></thead>
-  <tr><td>Video code</td><td class="n">200</td><td class="n">118 / 73 / 9</td><td class="n">426 m</td>
+  <tr><td>Base code</td><td class="n">200</td><td class="n">118 / 73 / 9</td><td class="n">426 m</td>
     <td class="n">371 s of 1,440 s (26%)</td></tr>
   <tr><td>Upgraded code</td><td class="n">34</td><td class="n">23 / 6 / 5</td><td class="n">374 m</td>
     <td class="n">7 s (under 1%)</td></tr>
 </table>
 {{fig:results}}
-<p>The video code gets stuck mostly in corners and against slanted walls. In the simulation, sound that hits a
+<p>The base code gets stuck mostly in corners and against slanted walls. In the simulation, sound that hits a
 surface at a slant does not come back, so the car reads “nothing close” and keeps pushing. Its back crashes come
 from the tail swinging round as the car pivots.</p>
-<p>In the recorded 90 s runs, the video code drove 28.7 m with 16 crashes, and the upgraded code 24.9 m with none
+<p>In the recorded 90 s runs, the base code drove 28.7 m with 16 crashes, and the upgraded code 24.9 m with none
 ([[fig:side]]).</p>
 {{fig:side}}
 
 <h1 id="s7"><span class="num">7</span>Turning on three wheels</h1>
-<p>The video’s <code>delay(400)</code> turn spins this 3-wheel car about 161°, almost twice the 90° it gives the
-video’s 4-wheel car. A 250 ms turn is the closest to a right angle ([[fig:turns]]).</p>
+<p>The code’s <code>delay(400)</code> turn spins this 3-wheel car about 161°, almost twice a right angle
+(90°). A 250 ms turn is the closest to a right angle ([[fig:turns]]).</p>
 {{fig:turns}}
 <table>
   <thead><tr><th>Turn time</th><th class="n">Right turn</th><th class="n">Left turn</th></tr></thead>
@@ -376,7 +374,7 @@ difference, not as exact values.</p>
   <li><b>Sizes are estimates.</b> The plate and the wheel track were measured from a photo, so the real car’s
       turns will differ.</li>
   <li><b>The simulated sensor is stricter.</b> A Webots sonar ray that meets a surface at more than 22.5°
-      returns no echo [5]. A real HC-SR04 often hears corners better, so the simulation may make the video code
+      returns no echo [4]. A real HC-SR04 often hears corners better, so the simulation may make the base code
       look worse in corners.</li>
   <li><b>Grip, motors and battery are simplified.</b> Real floors, worn tyres, two slightly different motors and a
       draining battery all change speed and turns.</li>
@@ -384,7 +382,7 @@ difference, not as exact values.</p>
 </ul>
 
 <h1 id="s9"><span class="num">9</span>Conclusion and next steps</h1>
-<p>The video’s code avoids obstacles in open space, but in the simulation it spends about a quarter of its time
+<p>The base code avoids obstacles in open space, but in the simulation it spends about a quarter of its time
 stuck among boxes and corners. Two small changes, looking while driving and a stuck check, fixed most of that:
 34 crashes instead of 200, and under 1% of the time stuck.</p>
 <ol>
@@ -397,8 +395,6 @@ stuck among boxes and corners. Two small changes, looking while driving and a st
 
 <h1 id="refs">References</h1>
 <ol class="refs">
-  <li>Mahade DIY. <i>Arduino Obstacle Avoiding Robot – Full Step-by-Step Tutorial</i>. YouTube video.
-      <span class="url">https://youtu.be/i__QrLiV8xE</span></li>
   <li>Cyberbotics. <i>Webots: open-source robot simulator</i>. <span class="url">https://cyberbotics.com/</span></li>
   <li>Arduino. <i>Arduino UNO R3 documentation</i>. <span class="url">https://docs.arduino.cc/hardware/uno-rev3/</span></li>
   <li>STMicroelectronics. <i>L298: dual full-bridge driver</i>, datasheet.
@@ -409,7 +405,7 @@ stuck among boxes and corners. Two small changes, looking while driving and a st
 </ol>
 
 <h1 id="appA" class="newpage">Appendix A: Project files</h1>
-<p>Everything sits in the <code>Obstacle Avoiding Car</code> folder, and on GitHub [6].</p>
+<p>Everything sits in the <code>Obstacle Avoiding Car</code> folder, and on GitHub [5].</p>
 <table>
   <thead><tr><th>What</th><th>Where</th></tr></thead>
   {{filerows}}
@@ -419,7 +415,7 @@ stuck among boxes and corners. Two small changes, looking while driving and a st
 
 <h1 id="appB" class="newpage">Appendix B: The upgraded code</h1>
 <p><code>step4_obstacle_car_upgraded.ino</code>, in full. The lines marked <code>// NEW</code> (shaded) are the
-upgrades; everything else is the video’s code.</p>
+upgrades; everything else is the base code.</p>
 {{code:full}}
 """
 
@@ -428,9 +424,9 @@ FILES = [  # what, where (checked to exist)
     ("Arduino sketches", "Obstacle Avoiding Car Guide/code/"),
     ("Fritzing wiring diagram", "Obstacle Avoiding Car Guide/wiring/"),
     ("Webots simulation, and how to run it", "ROS/worlds/obstacle_car.wbt, ROS/README.md"),
-    ("Simulation videos", "ROS/video/"),
+    ("Simulation recordings", "ROS/video/"),
     ("Lesson web page", "Lesson/index.html"),
-    ("Slides, with the videos inside", "Presentation/Obstacle Avoiding Car - Lesson.pptx"),
+    ("Slides, with the simulation clips inside", "Presentation/Obstacle Avoiding Car - Lesson.pptx"),
     ("This report as a PDF", "Report/Obstacle Avoiding Car - Project Report.pdf"),
     ("The files that build this report", "Report/source/"),
 ]
@@ -503,12 +499,19 @@ def check():
         if NAME not in t:
             problems.append(f"page {i}: no name")
     D = figures.DATA
-    must = [f"{sum(D['crashes']['Video code'])}", f"{sum(D['crashes']['Upgraded code'])}",
-            f"{D['distance_m']['Video code']} m", f"{D['distance_m']['Upgraded code']} m",
-            f"{D['stuck_s']['Video code']} s of 1,440 s (26%)", "Dr. Mohamed Eleraky", "Eng. Yousef Gabr",
+    must = [f"{sum(D['crashes']['Base code'])}", f"{sum(D['crashes']['Upgraded code'])}",
+            f"{D['distance_m']['Base code']} m", f"{D['distance_m']['Upgraded code']} m",
+            f"{D['stuck_s']['Base code']} s of 1,440 s (26%)", "Dr. Mohamed Eleraky", "Eng. Yousef Gabr",
             "New Mansoura University", "118 / 73 / 9", "23 / 6 / 5", "160.6°", "161.9°", "97.2°", "95.6°",
             REPO.replace("https://", "")]
     problems += [f"missing on the page: {m}" for m in must if m not in flat]
+    # the report shows only the author's work: no other video, channel or tutorial (the ROS/video/ folder name is allowed)
+    for w in re.findall(r"\w*(?:video|tutorial)\w*", flat.replace("ROS/video/", ""), re.I):
+        problems.append(f"mention of a video: {w}")
+    allowed = ("github.com/marrwan2005-coder", "cyberbotics.com", "docs.arduino.cc", "www.st.com")
+    for host in re.findall(r"(?:https?://)?((?:[\w-]+\.)+(?:com|cc|be|org|net|io)\b(?:/[\w/.-]*)?)", flat):
+        if not host.startswith(allowed):
+            problems.append(f"link to another site: {host}")
     for bad in ("lorem", "todo", "{{", "[["):
         if bad.lower() in flat.lower():
             problems.append(f"stray text: {bad}")

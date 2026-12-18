@@ -8,7 +8,7 @@ It lets the car controllers use the same calls as the real Arduino sketch
 (pinMode, digitalWrite, analogWrite, delay, millis, pulseIn, Servo), so the code
 reads almost line for line like the .ino file.
 
-The wiring below copies the video: L298N ENA/IN1/IN2 drive the RIGHT motor,
+The wiring below is the real car's: L298N ENA/IN1/IN2 drive the RIGHT motor,
 ENB/IN3/IN4 drive the LEFT motor. Just like on the real car, the pin numbers in
 your code must match these wires.
 """
@@ -20,7 +20,7 @@ from controller import Robot
 HIGH, LOW = 1, 0
 OUTPUT, INPUT = 1, 0
 
-# The car's wiring (same as the video)
+# The car's wiring (same as the real car)
 ENA, IN1, IN2 = 11, 10, 9   # right motor
 ENB, IN3, IN4 = 6, 8, 7     # left motor
 

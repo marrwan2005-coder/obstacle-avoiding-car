@@ -17,7 +17,7 @@ An Arduino Uno car that sees with sound. An HC-SR04 ultrasonic sensor sits on an
 | [Presentation](Presentation/) | The animated lesson slides (PowerPoint and PDF), and a video of them |
 | [Lesson](Lesson/) | The same lesson as one web page (open `index.html`) |
 | [Report](Report/) | The project report (PDF) |
-| [Banner](Banner/) | Print banner, 80 × 120 cm, JPG at 72 dpi, with the GitHub QR code |
+| [Banner](Banner/) | Print banner, 80 × 120 cm: JPG at 72 dpi, and a print-ready PDF (5 mm bleed, sharp text and QR), with the GitHub QR code |
 
 ## Watch it
 

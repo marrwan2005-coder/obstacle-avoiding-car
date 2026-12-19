@@ -12,7 +12,7 @@ An Arduino Uno car that sees with sound. An HC-SR04 ultrasonic sensor sits on an
 
 | Folder | What is in it |
 |---|---|
-| [Obstacle Avoiding Car Guide](Obstacle%20Avoiding%20Car%20Guide/) | Step-by-step build guide (GUIDE.md / GUIDE.pdf), the 4 Arduino sketches, the Fritzing wiring file, and a laser/CNC cut file for the plate (`cutting/`) |
+| [Obstacle Avoiding Car Guide](Obstacle%20Avoiding%20Car%20Guide/) | Step-by-step build guide (GUIDE.md / GUIDE.pdf, plus an A4 front cover to print: GUIDE_cover.pdf), the 4 Arduino sketches, the Fritzing wiring file, and a laser/CNC cut file for the plate (`cutting/`) |
 | [ROS](ROS/) | The Webots simulation: world, controllers, and the test videos |
 | [Presentation](Presentation/) | The animated lesson slides (PowerPoint and PDF), and a video of them |
 | [Lesson](Lesson/) | The same lesson as one web page (open `index.html`) |

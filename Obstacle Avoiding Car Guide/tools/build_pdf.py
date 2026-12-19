@@ -1,14 +1,15 @@
 # Obstacle-avoiding car | New Mansoura University
 # Copyright (c) 2026 Marrwan Gamal Danewar. All rights reserved.
 # Supervised by Dr. Mohamed Eleraky.
-"""Build GUIDE.pdf from GUIDE.md + the 4 sketches in code/, then check the PDF itself.
+"""Build GUIDE.pdf from GUIDE.md + the 4 sketches in code/, with the cover from make_cover.py as page 1, then check the PDF itself.
 usage: python tools/build_pdf.py        (run from anywhere)"""
-import html, os, re, sys, glob
+import html, os, re, subprocess, sys, glob
 import markdown
 from weasyprint import HTML
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MD, PDF = os.path.join(ROOT, "GUIDE.md"), os.path.join(ROOT, "GUIDE.pdf")
+COVER = os.path.join(ROOT, "GUIDE_cover.pdf")
 SKETCHES = sorted(glob.glob(os.path.join(ROOT, "code", "*", "*.ino")))
 
 CSS = """
@@ -65,7 +66,15 @@ def build():
             '<meta name="description" content="Build guide, New Mansoura University. Supervised by Dr. Mohamed Eleraky. '
             '(c) 2026 Marrwan Gamal Danewar. All rights reserved.">')
     doc = f'<html lang="en"><head><meta charset="utf-8">{meta}<style>{CSS}</style></head><body>{body}{"".join(code)}</body></html>'
-    HTML(string=doc, base_url=ROOT + "/").write_pdf(PDF)
+    guide = HTML(string=doc, base_url=ROOT + "/").write_pdf()
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "make_cover.py")], capture_output=True, text=True)
+    assert r.returncode == 0 and "COVER CHECK PASSED" in r.stdout, "cover:\n" + r.stdout[-600:] + r.stderr[-600:]
+    import pymupdf
+    d = pymupdf.open(stream=guide, filetype="pdf")
+    toc = d.get_toc()
+    d.insert_pdf(pymupdf.open(COVER), start_at=0)  # the cover has no page number: the guide's "page 1 of N" starts after it
+    d.set_toc([[1, "Cover", 1]] + [[lvl, title, page + 1] for lvl, title, page in toc])
+    d.save(PDF, garbage=3, deflate=True)
     return body
 
 
@@ -77,10 +86,16 @@ def check(body):
     """The PDF itself must contain what GUIDE.md and the sketches contain."""
     import pymupdf
     d = pymupdf.open(PDF)
-    text = norm("".join(p.get_text() for p in d))
-    md = open(MD, encoding="utf-8").read()
     problems = []
-    import subprocess  # the diagram's connections must match the pins in every sketch
+    cover = norm(d[0].get_text()).lower()
+    if "thefullbuildguide" not in cover or "marrwangamaldanewar" not in cover:
+        problems.append("page 1 is not the cover")
+    if d.get_toc()[:2] != [[1, "Cover", 1], [1, "Obstacle-Avoiding Car: Full Build Guide", 2]]:
+        problems.append(f"bookmarks: {d.get_toc()[:2]}")
+    pages = [d[i] for i in range(1, d.page_count)]  # the guide itself, without the cover
+    text = norm("".join(p.get_text() for p in pages))
+    md = open(MD, encoding="utf-8").read()
+    # the diagram's connections must match the pins in every sketch
     r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "check_nets.py"),
                         os.path.join(ROOT, "wiring", "obstacle_car_wiring.fzz"), *SKETCHES], capture_output=True, text=True)
     if r.returncode or "ALL CHECKS PASSED" not in r.stdout:
@@ -107,7 +122,7 @@ def check(body):
         for i, line in enumerate(open(path, encoding="utf-8"), 1):
             if line.strip() and norm(line) not in text:
                 problems.append(f"{os.path.basename(path)}:{i} missing: {line.strip()}")
-    imgs = len({im[0] for p in d for im in p.get_images()})  # unique: WeasyPrint lists every image on every page
+    imgs = len({im[0] for p in pages for im in p.get_images()})  # unique: WeasyPrint lists every image on every page
     n_img = len(set(re.findall(r"!\[[^\]]*\]\(([^)]+)\)", md)))
     if imgs != n_img:
         problems.append(f"expected {n_img} images (one per picture in GUIDE.md), found {imgs}")
@@ -116,7 +131,7 @@ def check(body):
     n_md_li = len(re.findall(r"^\s*(?:[-*]|\d+\.) ", prose, re.M))
     if n_md_li != body.count("<li>"):
         problems.append(f"list items: {n_md_li} in GUIDE.md, {body.count('<li>')} in the PDF")
-    pdf_lines = [norm("".join(s["text"] for s in l["spans"])) for p in d
+    pdf_lines = [norm("".join(s["text"] for s in l["spans"])) for p in pages
                  for b in p.get_text("dict")["blocks"] for l in b.get("lines", [])]
     for path in SKETCHES:  # a wrapped code line is hard to copy: each sketch line must be one PDF line
         for i, line in enumerate(open(path, encoding="utf-8"), 1):
